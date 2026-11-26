@@ -8,4 +8,6 @@ export default [
 	route('/archives', 'routes/archives/Index.jsx'),
 	route('/archives/:suite/:component/:name', 'routes/archives/Package.jsx'),
 	route('/account/:username/', 'routes/service/Account.jsx'),
+	route('/docs/', 'routes/static/DocsHome.jsx'),
+	route('/docs/*', 'routes/service/Docs.jsx'),
 ];

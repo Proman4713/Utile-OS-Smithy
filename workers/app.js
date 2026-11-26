@@ -1,8 +1,10 @@
 import {
-	createRequestHandler
+	createRequestHandler,
+	RouterContextProvider
 } from 'react-router';
 import { CommonData } from '../api/utils/common';
 import DBProvider from '../api/utils/DBProvider';
+import { cloudflareContext } from '../app/context';
 
 const requestHandler = createRequestHandler(
 	() => import('virtual:react-router/server-build'),
@@ -25,7 +27,10 @@ export default {
 				});
 			}
 		}
-		return requestHandler(request);
+
+		const context = new RouterContextProvider();
+		context.set(cloudflareContext, { env, ctx })
+		return requestHandler(request, context);
 	},
 };
 

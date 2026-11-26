@@ -108,7 +108,8 @@ function AppNavBar() {
 					url: '#'
 				}, {
 					label: 'Developer Docs',
-					url: '#'
+					url: '/docs',
+					isSelected: location.pathname.startsWith('/docs')
 				}
 			]}
 			itemsRight={[{
