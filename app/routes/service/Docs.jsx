@@ -1,11 +1,12 @@
-import { Accordion, ActionButton, Button, Col, MultiSelect, MultiSelectDropdown, Row, SideNavigation, SidePanel } from '@canonical/react-components';
-import { useEffect, useMemo, useState } from 'react';
+import { Accordion, Button, SideNavigation } from '@canonical/react-components';
+import { useMemo, useState } from 'react';
 import { data, useLoaderData, useNavigate } from 'react-router';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeHighlight from 'rehype-highlight';
 
+import styles from "../../styles/Docs.module.css";
 import 'github-markdown-css/github-markdown.css';
 import 'highlight.js/styles/github-dark.css';
 import loadDocumentationTree from '../../utils/loadDocumentationTree';
@@ -14,7 +15,15 @@ import { cloudflareContext } from '../../context';
 function ArticleLink({routedSlug, title, currentTitle}) {
 	const navigate = useNavigate();
 
-	return <Button dense appearance='link' style={{ fontWeight: title === currentTitle ? 'bold' : 'normal' }} onClick={() => navigate(`/docs/${routedSlug}`)}>{title}</Button>
+	return <Button
+				dense
+				appearance='link'
+				className={styles.articleLink}
+				style={{ fontWeight: title === currentTitle ? 'bold' : 'normal' }}
+				onClick={() => navigate(`/docs/${routedSlug}`)}
+			>
+				{title}
+			</Button>
 }
 
 /**
@@ -86,7 +95,7 @@ export default function Docs() {
 			<meta name='description' content='Utile OS Developer Documentation.' />
 
 			<div className='l-docs'>
-				<SideNavigation className='l-docs__sidebar' style={{ padding: 12 }}>
+				<SideNavigation className={`l-docs__sidebar ${styles.sidebar}`}>
 					{Object.entries(data.docTree['root']).map(([routedSlug, title], i) => (
 						<ArticleLink key={i} routedSlug={routedSlug} title={title} currentTitle={data.articleTitle} />
 					))}

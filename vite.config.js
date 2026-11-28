@@ -7,4 +7,9 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     reactRouter(),
   ],
+  css: {
+	modules: {
+		localsConvention: 'camelCaseOnly'
+	}
+  }
 });
