@@ -42,9 +42,19 @@ export async function loader({ params, context }) {
 	const rawUrl = `https://raw.githubusercontent.com/${DOCS_REPO}/refs/heads/main/docs/${routedSlug}.md`;
 	console.log(rawUrl);
 	const articleContent = await fetch(rawUrl);
+
+	if (!articleContent.ok)
+		throw data(articleContent.statusText, { status: articleContent.status })
+
 	const mdContents = await articleContent.text();
 
-	const docTree = await loadDocumentationTree(context.get(cloudflareContext).env.UTILE_OS_REPO_TOKEN);
+	let docTree;
+	try {
+		docTree = await loadDocumentationTree(context.get(cloudflareContext).env.UTILE_OS_REPO_TOKEN);
+	} catch (err) {
+		throw data(err);
+	}
+
 	const isRoot = !routedSlug.includes('/');
 	const [sectionName] = routedSlug.split('/');
 

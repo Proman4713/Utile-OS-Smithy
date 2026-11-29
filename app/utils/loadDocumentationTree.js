@@ -1,5 +1,10 @@
 import matter from 'gray-matter';
 
+/**
+ * 
+ * @param {string} accessToken GitHub PAT
+ * @returns {Promise< { [sectionName: string]: { [routedSlug: string]: [title: string] } } & { root?: { [routedSlug: string]: [title: string] } } >}
+ */
 export default async function loadDocumentationTree(accessToken) {
 	const DOCS_REPO = import.meta.env.VITE_APP_DOCS_REPO;
 
