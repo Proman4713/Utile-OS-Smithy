@@ -5,9 +5,13 @@ import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeHighlight from 'rehype-highlight';
+import remarkAlert from 'remark-github-blockquote-alert';
+import rehypeSlug from 'rehype-slug';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
 import styles from "../../styles/Docs.module.css";
 import 'github-markdown-css/github-markdown.css';
+import 'remark-github-blockquote-alert/alert.css'
 import 'highlight.js/styles/github-dark.css';
 import loadDocumentationTree from '../../utils/loadDocumentationTree';
 import { cloudflareContext } from '../../context';
@@ -67,10 +71,29 @@ export default function Docs() {
 
 	const markdown = useMemo(() => {
 		return <Markdown
-			remarkPlugins={[remarkGfm]}
+			remarkPlugins={[
+				remarkGfm,
+				remarkAlert
+			]}
 			rehypePlugins={[
 				rehypeRaw,
-				rehypeHighlight
+				rehypeHighlight,
+				rehypeSlug,
+				[
+					rehypeAutolinkHeadings,
+					{
+						properties: {
+							className: [styles.headerAnchor],
+							ariaLabel: 'Link to this section',
+						},
+						content: {
+							type: 'element',
+							tagName: 'i',
+							properties: { className: ['p-icon--get-link'], ariaHidden: 'true' },
+							children: [],
+						},
+					}
+				]
 			]}
 		>{data.article}</Markdown>
 	}, [data.article]);

@@ -6,3 +6,30 @@
 	padding-left: 8px;
 	display: block;
 }
+
+/* :global() stops Vite from scrambling it */
+:global(.l-docs__main) :where(h1, h2, h3, h4, h5, h6) {
+	position: relative;
+}
+
+.header-anchor {
+	display: none;
+	margin: 0.22em;
+	position: absolute;
+	left: -1em;
+	bottom: 0; /* Not top since some headings are going to have top padding. */
+	height: 1em;
+	width: 1em; /* So it can still be hovered once the mouse goes out of bounds from the header */
+}
+
+.header-anchor i {
+	padding-bottom: 0.5em; /* Not centred */
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover .header-anchor, .header-anchor:hover {
+	display: inline;
+}
+
+.header-anchor:hover {
+	opacity: 0.8;
+}
