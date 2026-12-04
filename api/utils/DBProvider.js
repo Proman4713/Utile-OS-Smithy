@@ -47,6 +47,16 @@ export const DBUser = {};
  */
 export const DBGPGKey = {};
 
+/**
+ * @typedef {{
+ * name: string,
+ * slug: string,
+ * articles: { slug: string, title: string }[]
+ * }}
+ * @type {DBDocsSection}
+ */
+export const DBDocsSection = {};
+
 export default class DBProvider {
 	static #DB;
 	static #OCTOKIT;

@@ -65,7 +65,7 @@ async function runWorker(request, env) {
 	}
 
 	if (pathModule?.default?.execute) {
-		const response = await pathModule.default.execute(request, path, env.GH_CLIENT_SECRET, env.GH_CLIENT_ID);
+		const response = await pathModule.default.execute(request, path, env.GH_CLIENT_SECRET, env.GH_CLIENT_ID, env);
 		return response;
 	}
 	else {
