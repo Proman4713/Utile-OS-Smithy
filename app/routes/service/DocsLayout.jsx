@@ -108,7 +108,8 @@ export default function Docs() {
 				<div className='l-docs__title' id='main-content'>
 					<div className='p-strip is-shallow u-no-padding--bottom'>
 						<div className='u-fixed-width'>
-							<h1>{data.articleTitle}</h1>
+							{/* Let's use the information we have instead of fetching everything */}
+							<h1>{data.filter(section => section.name === currentSectionName)[0].articles.filter(article => article.slug === currentSlug)[0].title}</h1>
 							<hr />
 						</div>
 					</div>
