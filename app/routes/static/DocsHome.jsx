@@ -1,17 +1,19 @@
 import { Col, Input, List, Row } from '@canonical/react-components';
 import matter from 'gray-matter';
 import { useMemo } from 'react';
-import { Link, useLoaderData } from 'react-router';
+import { data, Link, useLoaderData } from 'react-router';
 import loadDocumentationTree from '../../utils/loadDocumentationTree';
 import { cloudflareContext } from '../../context';
 
-function DocsCell({ title, articles }) {
+function DocsCell({ title, sectionName, articles }) {
+	const sectionLink = sectionName === 'root' ? '/docs' : `/docs/${sectionName}`;
+
 	return (
 		<>
 			<span>{title}</span>
 			<ul style={{ listStyleType: 'disc' }}>
-				{Object.entries(articles).map(([path, name], index) => (
-					<li key={index}><Link to={path}>{name}</Link></li>
+				{articles.map((article, index) => (
+					<li key={index}><Link to={`${sectionLink}/${article.slug}`}>{article.title}</Link></li>
 				))}
 			</ul>
 		</>
@@ -29,16 +31,25 @@ export const meta = () => [
  * @type {import('react-router').LoaderFunction}
  * @param {import('react-router').LoaderFunctionArgs} param0
  */
-export async function loader({ context }) {
-	return await loadDocumentationTree(context.get(cloudflareContext).env.UTILE_OS_REPO_TOKEN);
+export async function loader({ request }) {
+	const rootURL = new URL(request.url).origin;
+	const res = await fetch(`${rootURL}/api/docs/get-tree`);
+
+	if (!res.ok) {
+		console.log(res);
+		throw data(res.statusText, res.status);
+	}
+	const docSections = await res.json();
+
+	return docSections;
 }
 
 export default function DocsHome() {
 	const sections = useLoaderData();
 
 	const listItems = useMemo(() => {		
-		return Object.entries(sections).map(([name, articles], idx) =>
-			<DocsCell key={idx} title={name === 'root' ? 'Overview' : name} articles={articles} />
+		return sections.map((section, idx) =>
+			<DocsCell key={idx} title={section.name === 'root' ? 'Overview' : section.name} sectionName={section.name} articles={section.articles} />
 		)
 	}, [sections])
 
@@ -69,7 +80,6 @@ export default function DocsHome() {
 							split
 							divided
 							items={listItems}
-							
 						/>
 					</Col>
 				</Row>

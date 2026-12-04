@@ -1,4 +1,4 @@
-import { index, route } from "@react-router/dev/routes";
+import { index, layout, route } from "@react-router/dev/routes";
 
 /**
  * @type {import('@react-router/dev/routes').RouteConfig}
@@ -9,5 +9,7 @@ export default [
 	route('/archives/:suite/:component/:name', 'routes/archives/Package.jsx'),
 	route('/account/:username/', 'routes/service/Account.jsx'),
 	route('/docs/', 'routes/static/DocsHome.jsx'),
-	route('/docs/*', 'routes/service/Docs.jsx'),
+	layout('routes/service/DocsLayout.jsx', [
+		route('/docs/*', 'routes/service/DocsArticle.jsx')
+	])
 ];
