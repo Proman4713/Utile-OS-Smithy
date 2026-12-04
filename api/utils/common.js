@@ -9,6 +9,6 @@ export class CommonData {
 	static CORS_HEADERS = {
 		'Access-Control-Allow-Headers': '*',
 		'Access-Control-Allow-Methods': 'POST, GET, PUT, DELETE',
-		'Access-Control-Allow-Origin': '*'//'https://utile-os-smithy.mailworker.workers.dev/',
+		'Access-Control-Allow-Origin': '*'//'https://utile-os-smithy.proman4713.workers.dev/',
 	}
 }

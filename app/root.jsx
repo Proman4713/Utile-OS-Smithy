@@ -273,7 +273,7 @@ export default function App({ loaderData }) {
 										</ul>
 									</nav>
 									<Col size={9}>
-										<p>Smithy is part of the <a href='https://utile-os-web.mailworker.workers.dev/about'>Utile OS project</a>, a minimum-friction Linux desktop. <a href='https://buymeacoffee.com/codeswallop'>Support it if you can</a>.</p>
+										<p>Smithy is part of the <a href='https://utile-os-web.proman4713.workers.dev/about'>Utile OS project</a>, a minimum-friction Linux desktop. <a href='https://buymeacoffee.com/codeswallop'>Support it if you can</a>.</p>
 									</Col>
 								</Row>
 							</div>
