@@ -8,7 +8,8 @@
 	"compatibility_date": "2026-08-25",
 	"main": "./workers/app.js",
 	"vars": {
-		"GH_CLIENT_ID": "Ov23liAOiZByHzSB0O3Q"
+		"GH_CLIENT_ID": "Ov23liAOiZByHzSB0O3Q",
+		"DOCS_REPO": "Proman4713/Utile-OS"
 	},
 	"observability": {
 		"enabled": true

@@ -32,7 +32,7 @@ export async function loader({ request, params }) {
 	});
 	if (!articleResponse.ok) {
 		console.log(articleResponse);
-		throw data('Not found', { status: 404 });
+		throw data(articleResponse.statusText, { status: articleResponse.status });
 	}
 	const articleData = await articleResponse.json();
 
