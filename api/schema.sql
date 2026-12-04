@@ -12,7 +12,8 @@ CREATE TABLE IF NOT EXISTS users (
 ALTER TABLE users ADD COLUMN description TEXT;
 -- Spectator: any random account creator, quite like myself on Launchpad.
 -- Maintainer: Just a quick way to check if the user has maintainership rights to *any* package before making further checks.
--- Reviewer: A status that says that: If this user maintains a package, they can also review uploads
+-- Reviewer: A status that says that: If this user maintains a package, they can also review its uploads. Additionally, this
+-- 	user can review Utile Apps submissions (if we ever make that).
 -- Admin: Controls all of the above
 ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'spectator' CHECK (role IN ('spectator', 'maintainer', 'reviewer', 'admin'));
 UPDATE users SET role = 'admin' WHERE id = 1; -- First user, i.e. Proman4713
@@ -102,3 +103,18 @@ ALTER TABLE users RENAME COLUMN description TO description_old;
 ALTER TABLE users ADD COLUMN description TEXT DEFAULT ''; -- Fixes null issues
 UPDATE users SET description = description_old;
 ALTER TABLE users DROP COLUMN description_old;
+
+CREATE TABLE IF NOT EXISTS cached_docs_sections (
+	name TEXT PRIMARY KEY NOT NULL CHECK(length(name) > 0),
+	slug TEXT UNIQUE NOT NULL CHECK(length(slug) > 0)
+);
+
+CREATE TABLE IF NOT EXISTS cached_docs_articles (
+	id INTEGER PRIMARY KEY NOT NULL,
+	slug TEXT NOT NULL CHECK (slug NOT GLOB '*[^A-Za-z0-9._~%-]*' AND length(slug) > 0),
+	title TEXT NOT NULL CHECK(length(title) > 0),
+	cached_docs_section_name TEXT NOT NULL,
+
+	UNIQUE(cached_docs_section_name, slug),
+	FOREIGN KEY (cached_docs_section_name) REFERENCES cached_docs_sections(name) ON DELETE CASCADE
+);
