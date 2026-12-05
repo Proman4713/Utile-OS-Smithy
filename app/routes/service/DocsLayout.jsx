@@ -1,32 +1,19 @@
-import { Accordion, Button, SideNavigation } from '@canonical/react-components';
+import { Accordion, SideNavigation } from '@canonical/react-components';
 import { useEffect, useMemo, useState } from 'react';
-import { data, Outlet, useLoaderData, useNavigate, useParams } from 'react-router';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
-import rehypeHighlight from 'rehype-highlight';
-import remarkAlert from 'remark-github-blockquote-alert';
-import rehypeSlug from 'rehype-slug';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import { data, Link, Outlet, useLoaderData, useParams } from 'react-router';
 
 import styles from "../../styles/Docs.module.css";
-import 'github-markdown-css/github-markdown.css';
-import 'remark-github-blockquote-alert/alert.css'
-import 'highlight.js/styles/github-dark.css';
 
 function ArticleLink({sectionName, title, currentSlug, slug}) {
-	const navigate = useNavigate();
 	const sectionLink = sectionName === 'root' ? '/docs' : `/docs/${sectionName}`;
 
-	return <Button
-				dense
-				appearance='link'
+	return <Link
 				className={styles.articleLink}
 				style={{ fontWeight: slug === currentSlug ? 'bold' : 'normal' }}
-				onClick={() => navigate(`${sectionLink}/${slug}`)}
+				to={`${sectionLink}/${slug}`}
 			>
 				{title}
-			</Button>
+			</Link>
 }
 
 /**

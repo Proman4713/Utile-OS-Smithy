@@ -1,6 +1,5 @@
-import { Accordion, Button, SideNavigation } from '@canonical/react-components';
-import { useEffect, useMemo, useState } from 'react';
-import { data, useLoaderData, useNavigate } from 'react-router';
+import React, { useEffect, useMemo } from 'react';
+import { data, Link, useLoaderData } from 'react-router';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
@@ -13,6 +12,31 @@ import styles from "../../styles/Docs.module.css";
 import 'github-markdown-css/github-markdown.css';
 import 'remark-github-blockquote-alert/alert.css'
 import 'highlight.js/styles/github-dark.css';
+
+/**
+ * 
+ * @param {React.AnchorHTMLAttributes<HTMLAnchorElement>} param0 
+ * @returns {React.JSX.Element}
+ */
+function MarkdownLink({ href = '', children, ...props }) {
+	// Check for external URLs, protocol links (mailto:, tel:), or same-page hash anchors
+	const isExternal = /^(https?:\/\/|mailto:|tel:|#)/i.test(href);
+
+	if (isExternal) {
+		return (
+			<a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+				{children}
+			</a>
+		);
+	}
+
+	// Internal link (e.g., "./guide", "../intro", "/docs")
+	return (
+		<Link to={href} {...props}>
+			{children}
+		</Link>
+	);
+}
 
 /**
  * @type {import('react-router').LoaderFunction}
@@ -75,6 +99,7 @@ export default function Docs() {
 					}
 				]
 			]}
+			components={{ a: MarkdownLink }}
 		>{data.content}</Markdown>
 	}, [data.content]);
 
