@@ -32,7 +32,7 @@ function MarkdownLink({ href = '', children, ...props }) {
 
 	// Internal link (e.g., "./guide", "../intro", "/docs")
 	return (
-		<Link to={href} {...props}>
+		<Link to={href.replace(/\.md$/, '')} {...props}>
 			{children}
 		</Link>
 	);

@@ -7,6 +7,10 @@
 	display: block;
 }
 
+.article-link:visited {
+	color: var(--vf-color-link-default);
+}
+
 /* :global() stops Vite from scrambling it */
 :global(.l-docs__main) :where(h1, h2, h3, h4, h5, h6) {
 	position: relative;
